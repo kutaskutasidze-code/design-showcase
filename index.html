@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Professional minimalist design system showcase"
+    />
+    <title>Design System Showcase - Professional Minimalism</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+          "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1d1d1f;
+        background: #ffffff;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        height: 4rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        z-index: 50;
+      }
+
+      nav .container {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: #1d1d1f;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #1d1d1f;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9375rem;
+        transition: color 150ms ease-out;
+      }
+
+      .nav-links a:hover {
+        color: #0071e3;
+      }
+
+      .hero {
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        padding: 5rem 0;
+        background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 600;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+        color: #1d1d1f;
+      }
+
+      .subtitle {
+        font-size: 1.25rem;
+        color: #86868b;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 400;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: all 200ms ease-out;
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn-primary {
+        background: #0071e3;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #0071e3;
+        border: 1px solid #0071e3;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(0, 113, 227, 0.05);
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+        color: #1d1d1f;
+      }
+
+      .section-subtitle {
+        font-size: 1.125rem;
+        color: #86868b;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 1rem;
+        padding: 2rem;
+        transition: all 300ms ease-out;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: #1d1d1f;
+      }
+
+      .card p {
+        color: #86868b;
+        line-height: 1.7;
+      }
+
+      .typography-demo {
+        background: #fafafa;
+        border-radius: 1rem;
+        padding: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .type-sample {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .type-sample:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .type-label {
+        font-size: 0.875rem;
+        color: #86868b;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .color-swatch {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .color-box {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+
+      .color-info {
+        padding: 1rem;
+        background: white;
+      }
+
+      .color-name {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+      }
+
+      .color-hex {
+        font-size: 0.75rem;
+        color: #86868b;
+        font-family: "SF Mono", Monaco, "Courier New", monospace;
+      }
+
+      .spacing-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .spacing-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .spacing-box {
+        background: #0071e3;
+        height: 32px;
+        transition: all 200ms ease-out;
+      }
+
+      .spacing-label {
+        font-family: "SF Mono", Monaco, "Courier New", monospace;
+        font-size: 0.875rem;
+        color: #86868b;
+        min-width: 80px;
+      }
+
+      .component-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .component-group {
+        padding: 2rem;
+        background: #fafafa;
+        border-radius: 1rem;
+      }
+
+      .component-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #1d1d1f;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      footer {
+        background: #fafafa;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 3rem 0;
+        margin-top: 5rem;
+      }
+
+      .footer-content {
+        text-align: center;
+        color: #86868b;
+        font-size: 0.875rem;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+
+        .hero {
+          min-height: 400px;
+          padding: 3rem 0;
+        }
+
+        section {
+          padding: 3rem 0;
+        }
+
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          padding: 0 1rem;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 400ms ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <a href="/" class="logo">Design System</a>
+        <div class="nav-links">
+          <a href="#typography">Typography</a>
+          <a href="#colors">Colors</a>
+          <a href="#spacing">Spacing</a>
+          <a href="#components">Components</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container fade-in">
+        <h1>Professional Minimalism</h1>
+        <p class="subtitle">
+          Clean, elegant design system inspired by modern web aesthetics. Every
+          element crafted with precision and purpose.
+        </p>
+        <div class="button-group" style="justify-content: center">
+          <a href="#typography" class="btn btn-primary">Explore Design</a>
+          <a href="#components" class="btn btn-secondary">View Components</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography">
+      <div class="container">
+        <div class="section-header">
+          <h2>Typography</h2>
+          <p class="section-subtitle">
+            System fonts for instant loading and native feel across all
+            platforms
+          </p>
+        </div>
+
+        <div class="typography-demo">
+          <div class="type-sample">
+            <div class="type-label">Hero - 56px / 3.5rem</div>
+            <h1 style="font-size: 3.5rem">Design with intention</h1>
+          </div>
+
+          <div class="type-sample">
+            <div class="type-label">Heading 1 - 48px / 3rem</div>
+            <h1 style="font-size: 3rem">Every detail matters</h1>
+          </div>
+
+          <div class="type-sample">
+            <div class="type-label">Heading 2 - 40px / 2.5rem</div>
+            <h2 style="font-size: 2.5rem">Clarity through simplicity</h2>
+          </div>
+
+          <div class="type-sample">
+            <div class="type-label">Heading 3 - 24px / 1.5rem</div>
+            <h3 style="font-size: 1.5rem; font-weight: 600">
+              Consistent visual hierarchy
+            </h3>
+          </div>
+
+          <div class="type-sample">
+            <div class="type-label">Body - 18px / 1.125rem</div>
+            <p style="font-size: 1.125rem">
+              The quick brown fox jumps over the lazy dog. Professional
+              typography creates readability and establishes trust with your
+              audience.
+            </p>
+          </div>
+
+          <div class="type-sample">
+            <div class="type-label">Small - 14px / 0.875rem</div>
+            <p style="font-size: 0.875rem; color: #86868b">
+              Supporting text and metadata in a smaller, subtle format
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colors" style="background: #fafafa">
+      <div class="container">
+        <div class="section-header">
+          <h2>Color Palette</h2>
+          <p class="section-subtitle">
+            Minimal palette focused on clarity and elegance
+          </p>
+        </div>
+
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="color-box" style="background: #0071e3; color: white">
+              #0071e3
+            </div>
+            <div class="color-info">
+              <div class="color-name">Primary Blue</div>
+              <div class="color-hex">Accent & CTAs</div>
+            </div>
+          </div>
+
+          <div class="color-swatch">
+            <div class="color-box" style="background: #1d1d1f; color: white">
+              #1d1d1f
+            </div>
+            <div class="color-info">
+              <div class="color-name">Text Primary</div>
+              <div class="color-hex">Headings & Body</div>
+            </div>
+          </div>
+
+          <div class="color-swatch">
+            <div class="color-box" style="background: #86868b; color: white">
+              #86868b
+            </div>
+            <div class="color-info">
+              <div class="color-name">Text Secondary</div>
+              <div class="color-hex">Subtle Information</div>
+            </div>
+          </div>
+
+          <div class="color-swatch">
+            <div
+              class="color-box"
+              style="background: #ffffff; border: 1px solid #e5e5e5"
+            >
+              #ffffff
+            </div>
+            <div class="color-info">
+              <div class="color-name">Background</div>
+              <div class="color-hex">Primary Surface</div>
+            </div>
+          </div>
+
+          <div class="color-swatch">
+            <div class="color-box" style="background: #fafafa">#fafafa</div>
+            <div class="color-info">
+              <div class="color-name">Background Alt</div>
+              <div class="color-hex">Subtle Contrast</div>
+            </div>
+          </div>
+
+          <div class="color-swatch">
+            <div class="color-box" style="background: #f5f5f5">#f5f5f5</div>
+            <div class="color-info">
+              <div class="color-name">Border Light</div>
+              <div class="color-hex">Dividers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spacing">
+      <div class="container">
+        <div class="section-header">
+          <h2>Spacing System</h2>
+          <p class="section-subtitle">
+            8-point grid for consistent, harmonious layouts
+          </p>
+        </div>
+
+        <div class="spacing-demo">
+          <div class="spacing-item">
+            <span class="spacing-label">8px</span>
+            <div class="spacing-box" style="width: 8px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">16px</span>
+            <div class="spacing-box" style="width: 16px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">24px</span>
+            <div class="spacing-box" style="width: 24px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">32px</span>
+            <div class="spacing-box" style="width: 32px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">48px</span>
+            <div class="spacing-box" style="width: 48px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">64px</span>
+            <div class="spacing-box" style="width: 64px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">80px</span>
+            <div class="spacing-box" style="width: 80px"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">96px</span>
+            <div class="spacing-box" style="width: 96px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="components" style="background: #fafafa">
+      <div class="container">
+        <div class="section-header">
+          <h2>Components</h2>
+          <p class="section-subtitle">
+            Carefully designed interface elements with smooth interactions
+          </p>
+        </div>
+
+        <div class="component-showcase">
+          <div class="component-group">
+            <h3 class="component-title">Buttons</h3>
+            <div class="button-group">
+              <button class="btn btn-primary">Primary Action</button>
+              <button class="btn btn-secondary">Secondary Action</button>
+            </div>
+          </div>
+
+          <div class="component-group">
+            <h3 class="component-title">Cards</h3>
+            <div class="grid">
+              <div class="card">
+                <h3>Feature One</h3>
+                <p>
+                  Clean design with subtle shadows and smooth hover
+                  interactions. Every element serves a purpose.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Feature Two</h3>
+                <p>
+                  Consistent spacing and typography create visual harmony across
+                  all components.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Feature Three</h3>
+                <p>
+                  Professional aesthetics that scale beautifully from mobile to
+                  desktop.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <p>Professional Minimalist Design System</p>
+          <p style="margin-top: 0.5rem">
+            Created with attention to detail and purpose
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll("section").forEach((section) => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
